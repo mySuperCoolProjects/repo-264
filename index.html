@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OtakuTreasures - Anime Merchandise Store</title>
+    <meta name="google" content="notranslate" />
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon" />
+
+    <script type="module" src="script.js"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: '#FF36AB', secondary: '#6A11CB' },
+            borderRadius: {
+              none: '0px',
+              sm: '4px',
+              DEFAULT: '8px',
+              md: '12px',
+              lg: '16px',
+              xl: '20px',
+              '2xl': '24px',
+              '3xl': '32px',
+              full: '9999px',
+              button: '8px'
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-[#f8f9ff] min-h-screen">
+    <!-- Cherry Blossom Animation -->
+    <div
+      id="cherry-blossoms"
+      class="fixed w-full h-full pointer-events-none z-0"
+    ></div>
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-50 bg-[#0f1a2e]/90 backdrop-blur-md border-b border-[#2a3a5a]"
+    >
+      <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center">
+          <a href="#" class="font-['Pacifico'] text-3xl text-primary text-glow"
+            >logo</a
+          >
+          <nav class="hidden md:flex ml-10 space-x-6">
+            <a
+              href="#"
+              class="text-white hover:text-primary transition font-['Orbitron'] text-sm uppercase tracking-wider"
+              >Home</a
+            >
+            <div class="relative group">
+              <a
+                href="#"
+                class="text-white hover:text-primary transition font-['Orbitron'] text-sm uppercase tracking-wider flex items-center"
+              >
+                Categories
+                <div class="w-4 h-4 ml-1 flex items-center justify-center">
+                  <i class="ri-arrow-down-s-line"></i>
+                </div>
+              </a>
+              <div
+                class="absolute left-0 mt-2 w-48 bg-[#0f1a2e] border border-[#2a3a5a] rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300"
+              >
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-white hover:bg-primary/20 transition"
+                  >Figures</a
+                >
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-white hover:bg-primary/20 transition"
+                  >Apparel</a
+                >
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-white hover:bg-primary/20 transition"
+                  >Decor</a
+                >
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-white hover:bg-primary/20 transition"
+                  >Manga</a
+                >
+              </div>
+            </div>
+            <a
+              href="#"
+              class="text-white hover:text-primary transition font-['Orbitron'] text-sm uppercase tracking-wider"
+              >Anime Wiki</a
+            >
+            <a
+              href="#"
+              class="text-white hover:text-primary transition font-['Orbitron'] text-sm uppercase tracking-wider"
+              >Blog</a
+            >
+            <a
+              href="#"
+              class="text-white hover:text-primary transition font-['Orbitron'] text-sm uppercase tracking-wider"
+              >Deals</a
+            >
+          </nav>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <input
+              type="text"
+              placeholder="Search anime or merch..."
+              class="bg-[#1a2842] text-white rounded-full pl-10 pr-4 py-2 text-sm w-48 md:w-64 focus:outline-none focus:ring-2 focus:ring-primary border-none"
+            />
+            <div
+              class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center text-gray-400"
+            >
+              <i class="ri-search-line"></i>
+            </div>
+          </div>
+
+          <div
+            class="w-10 h-10 flex items-center justify-center rounded-full bg-[#1a2842] text-white hover:text-primary transition cursor-pointer relative"
+          >
+            <i class="ri-heart-line"></i>
+          </div>
+
+          <div
+            class="w-10 h-10 flex items-center justify-center rounded-full bg-[#1a2842] text-white hover:text-primary transition cursor-pointer relative"
+          >
+            <i class="ri-shopping-cart-line"></i>
+            <span
+              class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-primary text-white text-xs rounded-full"
+              >3</span
+            >
+          </div>
+
+          <button
+            class="hidden md:flex items-center bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition whitespace-nowrap"
+          >
+            <div class="w-5 h-5 mr-2 flex items-center justify-center">
+              <i class="ri-user-line"></i>
+            </div>
+            Sign In
+          </button>
+
+          <div
+            class="w-10 h-10 md:hidden flex items-center justify-center rounded-full bg-[#1a2842] text-white hover:text-primary transition cursor-pointer"
+          >
+            <i class="ri-menu-line"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="relative overflow-hidden"
+      style="
+        background-image: url('https://readdy.ai/api/search-image?query=cyberpunk%20anime%20cityscape%20at%20night%20with%20neon%20lights%2C%20futuristic%20Japanese%20city%20with%20cherry%20blossoms%2C%20anime%20style%2C%20digital%20art%2C%20vibrant%20colors%2C%20high%20quality%2C%20detailed%20background%20with%20gradient%20from%20dark%20blue%20to%20purple%20on%20the%20left%20side%2C%20perfect%20for%20text%20overlay&width=1920&height=800&seq=1&orientation=landscape');
+        background-size: cover;
+        background-position: center;
+      "
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[#0f1a2e]/90 to-transparent"
+      ></div>
+      <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
+        <div class="max-w-2xl">
+          <h1
+            class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 font-['Orbitron'] leading-tight text-glow"
+          >
+            Your Ultimate <span class="text-primary">Anime</span> Treasure Hunt
+          </h1>
+          <p
+            class="text-lg md:text-xl text-gray-200 mb-8 font-['Mochiy Pop P One']"
+          >
+            Discover exclusive merchandise from your favorite anime series.
+            Limited-time offers on collector's items you won't find anywhere else!
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-button text-lg font-bold transition glow whitespace-nowrap"
+            >
+              Shop Now
+            </button>
+            <button
+              class="bg-transparent hover:bg-white/10 text-white border-2 border-white px-6 py-3 rounded-button text-lg font-bold transition whitespace-nowrap"
+            >
+              View Deals
+            </button>
+          </div>
+          <div class="mt-8 flex items-center space-x-4">
+            <div class="flex -space-x-2">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20girl%20with%20pink%20hair%20profile%20picture%2C%20circular%20crop%2C%20high%20quality%2C%20detailed&width=50&height=50&seq=2&orientation=squarish"
+                alt="User"
+                class="w-10 h-10 rounded-full border-2 border-white"
+              />
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20boy%20with%20blue%20hair%20profile%20picture%2C%20circular%20crop%2C%20high%20quality%2C%20detailed&width=50&height=50&seq=3&orientation=squarish"
+                alt="User"
+                class="w-10 h-10 rounded-full border-2 border-white"
+              />
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20character%20with%20blonde%20hair%20profile%20picture%2C%20circular%20crop%2C%20high%20quality%2C%20detailed&width=50&height=50&seq=4&orientation=squarish"
+                alt="User"
+                class="w-10 h-10 rounded-full border-2 border-white"
+              />
+            </div>
+            <p class="text-white text-sm">
+              <span class="font-bold">1,500+</span> otakus shopping today
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Categories -->
+    <section class="py-12 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-8">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-[#0f1a2e] font-['Orbitron']"
+          >
+            Quick Categories
+          </h2>
+          <a
+            href="#"
+            class="text-primary hover:text-primary/80 flex items-center font-medium"
+          >
+            View All
+            <div class="w-5 h-5 ml-1 flex items-center justify-center">
+              <i class="ri-arrow-right-line"></i>
+            </div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <a href="#" class="group">
+            <div
+              class="bg-[#f0f4ff] rounded-lg p-6 text-center transition-all duration-300 group-hover:shadow-lg group-hover:translate-y-[-5px]"
+            >
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-[#e0e8ff] rounded-full flex items-center justify-center text-primary text-3xl"
+              >
+                <i class="ri-sword-line"></i>
+              </div>
+              <h3 class="text-lg font-bold text-[#0f1a2e] mb-1 font-['Orbitron']">
+                Figures
+              </h3>
+              <p class="text-sm text-gray-600">500+ Products</p>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div
+              class="bg-[#fff0f8] rounded-lg p-6 text-center transition-all duration-300 group-hover:shadow-lg group-hover:translate-y-[-5px]"
+            >
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-[#ffe0f0] rounded-full flex items-center justify-center text-primary text-3xl"
+              >
+                <i class="ri-t-shirt-line"></i>
+              </div>
+              <h3 class="text-lg font-bold text-[#0f1a2e] mb-1 font-['Orbitron']">
+                Apparel
+              </h3>
+              <p class="text-sm text-gray-600">350+ Products</p>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div
+              class="bg-[#f0fffa] rounded-lg p-6 text-center transition-all duration-300 group-hover:shadow-lg group-hover:translate-y-[-5px]"
+            >
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-[#e0fff0] rounded-full flex items-center justify-center text-primary text-3xl"
+              >
+                <i class="ri-home-4-line"></i>
+              </div>
+              <h3 class="text-lg font-bold text-[#0f1a2e] mb-1 font-['Orbitron']">
+                Decor
+              </h3>
+              <p class="text-sm text-gray-600">200+ Products</p>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div
+              class="bg-[#fff8f0] rounded-lg p-6 text-center transition-all duration-300 group-hover:shadow-lg group-hover:translate-y-[-5px]"
+            >
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-[#fff0e0] rounded-full flex items-center justify-center text-primary text-3xl"
+              >
+                <i class="ri-book-open-line"></i>
+              </div>
+              <h3 class="text-lg font-bold text-[#0f1a2e] mb-1 font-['Orbitron']">
+                Manga
+              </h3>
+              <p class="text-sm text-gray-600">400+ Products</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="py-12 bg-[#f8f9ff]">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-8">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-[#0f1a2e] font-['Orbitron']"
+          >
+            Trending Products
+          </h2>
+          <div class="flex space-x-2">
+            <button
+              id="prev-trending"
+              class="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-600 hover:text-primary transition"
+            >
+              <i class="ri-arrow-left-s-line"></i>
+            </button>
+            <button
+              id="next-trending"
+              class="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-600 hover:text-primary transition"
+            >
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden">
+          <div
+            id="trending-products"
+            class="flex space-x-6 transition-transform duration-500"
+          >
+            <!-- Product 1 -->
+            <div class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 flex-shrink-0">
+              <div
+                class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                <div class="relative h-64 overflow-hidden">
+                  <img
+                    src="https://readdy.ai/api/search-image?query=high%20quality%20anime%20figure%20of%20a%20female%20character%20with%20blue%20hair%20in%20battle%20pose%2C%20standing%20on%20a%20simple%20display%20base%2C%20product%20photography%20with%20clean%20white%20background%2C%20highly%20detailed&width=400&height=400&seq=5&orientation=squarish"
+                    alt="Anime Figure"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-primary text-white text-xs px-2 py-1 rounded-full"
+                      >New</span
+                    >
+                  </div>
+                  <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </div>
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-eye-line"></i>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  >
+                    <button
+                      class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition transform -translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 duration-300 whitespace-nowrap"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center mb-2">
+                    <div class="flex text-yellow-400">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-half-fill"></i>
+                    </div>
+                    <span class="text-xs text-gray-500 ml-2">(128)</span>
+                  </div>
+                  <h3
+                    class="text-lg font-semibold text-[#0f1a2e] mb-1 line-clamp-2"
+                  >
+                    Mizuki Battle Stance Premium Figure
+                  </h3>
+                  <p class="text-sm text-gray-500 mb-2">
+                    From "Azure Legends" Series
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="text-lg font-bold text-primary">$89.99</span>
+                      <span class="text-sm text-gray-400 line-through ml-2"
+                        >$119.99</span
+                      >
+                    </div>
+                    <span
+                      class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded"
+                      >25% OFF</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 flex-shrink-0">
+              <div
+                class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                <div class="relative h-64 overflow-hidden">
+                  <img
+                    src="https://readdy.ai/api/search-image?query=anime%20hoodie%20with%20colorful%20print%20design%2C%20black%20hoodie%20with%20vibrant%20anime%20character%20artwork%20on%20front%2C%20product%20photography%20with%20clean%20white%20background%2C%20highly%20detailed&width=400&height=400&seq=6&orientation=squarish"
+                    alt="Anime Hoodie"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </div>
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-eye-line"></i>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  >
+                    <button
+                      class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition transform -translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 duration-300 whitespace-nowrap"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center mb-2">
+                    <div class="flex text-yellow-400">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <span class="text-xs text-gray-500 ml-2">(94)</span>
+                  </div>
+                  <h3
+                    class="text-lg font-semibold text-[#0f1a2e] mb-1 line-clamp-2"
+                  >
+                    Demon Slayer Graphic Hoodie
+                  </h3>
+                  <p class="text-sm text-gray-500 mb-2">
+                    Official Licensed Merchandise
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="text-lg font-bold text-primary">$59.99</span>
+                    </div>
+                    <span
+                      class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded"
+                      >Best Seller</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 flex-shrink-0">
+              <div
+                class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                <div class="relative h-64 overflow-hidden">
+                  <img
+                    src="https://readdy.ai/api/search-image?query=anime%20wall%20scroll%20poster%20with%20vibrant%20colorful%20artwork%2C%20featuring%20anime%20characters%2C%20rolled%20up%20partially%20to%20show%20design%2C%20product%20photography%20with%20clean%20white%20background%2C%20highly%20detailed&width=400&height=400&seq=7&orientation=squarish"
+                    alt="Wall Scroll"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full"
+                      >Limited</span
+                    >
+                  </div>
+                  <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </div>
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-eye-line"></i>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  >
+                    <button
+                      class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition transform -translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 duration-300 whitespace-nowrap"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center mb-2">
+                    <div class="flex text-yellow-400">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                    </div>
+                    <span class="text-xs text-gray-500 ml-2">(216)</span>
+                  </div>
+                  <h3
+                    class="text-lg font-semibold text-[#0f1a2e] mb-1 line-clamp-2"
+                  >
+                    Attack on Titan Wall Scroll
+                  </h3>
+                  <p class="text-sm text-gray-500 mb-2">Limited Edition Art</p>
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="text-lg font-bold text-primary">$34.99</span>
+                      <span class="text-sm text-gray-400 line-through ml-2"
+                        >$49.99</span
+                      >
+                    </div>
+                    <span
+                      class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded"
+                      >30% OFF</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 flex-shrink-0">
+              <div
+                class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                <div class="relative h-64 overflow-hidden">
+                  <img
+                    src="https://readdy.ai/api/search-image?query=manga%20book%20collection%20set%2C%20multiple%20volumes%20of%20Japanese%20comic%20books%20with%20colorful%20covers%2C%20stacked%20together%2C%20product%20photography%20with%20clean%20white%20background%2C%20highly%20detailed&width=400&height=400&seq=8&orientation=squarish"
+                    alt="Manga Collection"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-purple-600 text-white text-xs px-2 py-1 rounded-full"
+                      >Bundle</span
+                    >
+                  </div>
+                  <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </div>
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-eye-line"></i>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  >
+                    <button
+                      class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition transform -translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 duration-300 whitespace-nowrap"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center mb-2">
+                    <div class="flex text-yellow-400">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-half-fill"></i>
+                    </div>
+                    <span class="text-xs text-gray-500 ml-2">(173)</span>
+                  </div>
+                  <h3
+                    class="text-lg font-semibold text-[#0f1a2e] mb-1 line-clamp-2"
+                  >
+                    My Hero Academia Box Set
+                  </h3>
+                  <p class="text-sm text-gray-500 mb-2">Volumes 1-5 Collection</p>
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="text-lg font-bold text-primary">$79.99</span>
+                      <span class="text-sm text-gray-400 line-through ml-2"
+                        >$99.99</span
+                      >
+                    </div>
+                    <span
+                      class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded"
+                      >20% OFF</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 flex-shrink-0">
+              <div
+                class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                <div class="relative h-64 overflow-hidden">
+                  <img
+                    src="https://readdy.ai/api/search-image?query=anime%20themed%20mechanical%20keyboard%20with%20colorful%20keycaps%2C%20RGB%20lighting%2C%20compact%20size%2C%20product%20photography%20with%20clean%20white%20background%2C%20highly%20detailed&width=400&height=400&seq=9&orientation=squarish"
+                    alt="Anime Keyboard"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-primary text-white text-xs px-2 py-1 rounded-full"
+                      >New</span
+                    >
+                  </div>
+                  <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-heart-line"></i>
+                    </div>
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-gray-600 hover:text-primary transition cursor-pointer"
+                    >
+                      <i class="ri-eye-line"></i>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                  >
+                    <button
+                      class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition transform -translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 duration-300 whitespace-nowrap"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center mb-2">
+                    <div class="flex text-yellow-400">
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-fill"></i>
+                      <i class="ri-star-line"></i>
+                    </div>
+                    <span class="text-xs text-gray-500 ml-2">(87)</span>
+                  </div>
+                  <h3
+                    class="text-lg font-semibold text-[#0f1a2e] mb-1 line-clamp-2"
+                  >
+                    Anime Themed Mechanical Keyboard
+                  </h3>
+                  <p class="text-sm text-gray-500 mb-2">
+                    RGB Backlit Cherry MX Switches
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="text-lg font-bold text-primary">$129.99</span>
+                    </div>
+                    <span
+                      class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded"
+                      >Hot Item</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Anime -->
+    <section class="py-12 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-8">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-[#0f1a2e] font-['Orbitron']"
+          >
+            Browse by Anime
+          </h2>
+          <a
+            href="#"
+            class="text-primary hover:text-primary/80 flex items-center font-medium"
+          >
+            View All
+            <div class="w-5 h-5 ml-1 flex items-center justify-center">
+              <i class="ri-arrow-right-line"></i>
+            </div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <a href="#" class="group">
+            <div class="relative h-48 rounded-lg overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20scene%20from%20Demon%20Slayer%20with%20Tanjiro%20character%2C%20vibrant%20colors%2C%20action%20scene%2C%20high%20quality%20digital%20art&width=300&height=400&seq=10&orientation=portrait"
+                alt="Demon Slayer"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-lg font-bold text-white">Demon Slayer</h3>
+                <p class="text-xs text-gray-300">120+ Products</p>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div class="relative h-48 rounded-lg overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20scene%20from%20Attack%20on%20Titan%20with%20Eren%20and%20titans%2C%20dark%20atmosphere%2C%20dramatic%20lighting%2C%20high%20quality%20digital%20art&width=300&height=400&seq=11&orientation=portrait"
+                alt="Attack on Titan"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-lg font-bold text-white">Attack on Titan</h3>
+                <p class="text-xs text-gray-300">95+ Products</p>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div class="relative h-48 rounded-lg overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20scene%20from%20My%20Hero%20Academia%20with%20Deku%20using%20his%20powers%2C%20colorful%20superhero%20style%2C%20high%20quality%20digital%20art&width=300&height=400&seq=12&orientation=portrait"
+                alt="My Hero Academia"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-lg font-bold text-white">My Hero Academia</h3>
+                <p class="text-xs text-gray-300">80+ Products</p>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div class="relative h-48 rounded-lg overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20scene%20from%20One%20Piece%20with%20Luffy%20and%20his%20crew%2C%20adventure%20on%20the%20sea%2C%20vibrant%20colors%2C%20high%20quality%20digital%20art&width=300&height=400&seq=13&orientation=portrait"
+                alt="One Piece"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-lg font-bold text-white">One Piece</h3>
+                <p class="text-xs text-gray-300">150+ Products</p>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div class="relative h-48 rounded-lg overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20scene%20from%20Naruto%20with%20Naruto%20using%20rasengan%2C%20ninja%20action%2C%20vibrant%20colors%2C%20high%20quality%20digital%20art&width=300&height=400&seq=14&orientation=portrait"
+                alt="Naruto"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-lg font-bold text-white">Naruto</h3>
+                <p class="text-xs text-gray-300">130+ Products</p>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group">
+            <div class="relative h-48 rounded-lg overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=anime%20scene%20from%20Jujutsu%20Kaisen%20with%20Gojo%20Satoru%2C%20dark%20magical%20atmosphere%2C%20high%20quality%20digital%20art&width=300&height=400&seq=15&orientation=portrait"
+                alt="Jujutsu Kaisen"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"
+              ></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-lg font-bold text-white">Jujutsu Kaisen</h3>
+                <p class="text-xs text-gray-300">75+ Products</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deal of the Day -->
+    <section class="py-12 bg-[#f8f9ff]">
+      <div class="container mx-auto px-4">
+        <div
+          class="flex flex-col md:flex-row bg-white rounded-lg overflow-hidden shadow-lg"
+        >
+          <div class="w-full md:w-1/2 relative">
+            <img
+              src="https://readdy.ai/api/search-image?query=high%20quality%20limited%20edition%20anime%20collectible%20figure%20of%20Goku%20Ultra%20Instinct%20from%20Dragon%20Ball%20Super%2C%20dynamic%20pose%2C%20special%20effects%2C%20premium%20display%20base%2C%20product%20photography%20with%20dramatic%20lighting%20on%20dark%20background%2C%20highly%20detailed&width=800&height=600&seq=16&orientation=landscape"
+              alt="Deal of the Day"
+              class="w-full h-full object-cover object-top"
+            />
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-red-600 text-white text-sm px-3 py-1 rounded-full font-bold"
+                >Deal of the Day</span
+              >
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 p-6 md:p-10 flex flex-col justify-center">
+            <h3
+              class="text-sm text-primary font-semibold mb-2 font-['Orbitron'] uppercase tracking-wider"
+            >
+              Limited Time Offer
+            </h3>
+            <h2
+              class="text-2xl md:text-3xl lg:text-4xl font-bold text-[#0f1a2e] mb-4 font-['Orbitron']"
+            >
+              Goku Ultra Instinct Collector's Edition Figure
+            </h2>
+            <p class="text-gray-600 mb-6">
+              This limited edition figure captures Goku in his Ultra Instinct form
+              with incredible detail and dynamic posing. Each piece is
+              hand-painted and comes with a certificate of authenticity. Only
+              1,000 pieces worldwide!
+            </p>
+
+            <div class="mb-6">
+              <div class="flex items-center mb-2">
+                <div class="flex text-yellow-400">
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                  <i class="ri-star-fill"></i>
+                </div>
+                <span class="text-sm text-gray-500 ml-2">(42 reviews)</span>
+              </div>
+              <div class="flex items-center">
+                <span class="text-3xl font-bold text-primary">$199.99</span>
+                <span class="text-xl text-gray-400 line-through ml-3"
+                  >$299.99</span
+                >
+                <span
+                  class="ml-3 bg-green-100 text-green-800 text-sm px-2 py-1 rounded"
+                  >33% OFF</span
+                >
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <p class="text-gray-700 font-medium mb-2">Offer ends in:</p>
+              <div class="flex space-x-3">
+                <div
+                  class="w-16 h-16 bg-[#0f1a2e] rounded flex flex-col items-center justify-center text-white"
+                >
+                  <span class="text-xl font-bold" id="days">02</span>
+                  <span class="text-xs">Days</span>
+                </div>
+                <div
+                  class="w-16 h-16 bg-[#0f1a2e] rounded flex flex-col items-center justify-center text-white"
+                >
+                  <span class="text-xl font-bold" id="hours">18</span>
+                  <span class="text-xs">Hours</span>
+                </div>
+                <div
+                  class="w-16 h-16 bg-[#0f1a2e] rounded flex flex-col items-center justify-center text-white"
+                >
+                  <span class="text-xl font-bold" id="minutes">45</span>
+                  <span class="text-xs">Minutes</span>
+                </div>
+                <div
+                  class="w-16 h-16 bg-[#0f1a2e] rounded flex flex-col items-center justify-center text-white"
+                >
+                  <span class="text-xl font-bold" id="seconds">22</span>
+                  <span class="text-xs">Seconds</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button
+                class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-button text-lg font-bold transition glow flex items-center justify-center whitespace-nowrap"
+              >
+                <div class="w-5 h-5 mr-2 flex items-center justify-center">
+                  <i class="ri-shopping-cart-line"></i>
+                </div>
+                Add to Cart
+              </button>
+              <button
+                class="bg-transparent hover:bg-[#0f1a2e]/5 text-[#0f1a2e] border-2 border-[#0f1a2e] px-6 py-3 rounded-button text-lg font-bold transition flex items-center justify-center whitespace-nowrap"
+              >
+                <div class="w-5 h-5 mr-2 flex items-center justify-center">
+                  <i class="ri-heart-line"></i>
+                </div>
+                Add to Wishlist
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Blog Posts -->
+    <section class="py-12 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-8">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-[#0f1a2e] font-['Orbitron']"
+          >
+            Otaku Blog
+          </h2>
+          <a
+            href="#"
+            class="text-primary hover:text-primary/80 flex items-center font-medium"
+          >
+            View All Posts
+            <div class="w-5 h-5 ml-1 flex items-center justify-center">
+              <i class="ri-arrow-right-line"></i>
+            </div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            class="bg-[#f8f9ff] rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=collection%20of%20Naruto%20merchandise%20and%20collectibles%20arranged%20together%2C%20including%20figures%2C%20clothing%2C%20and%20accessories%2C%20product%20photography%20with%20clean%20background%2C%20highly%20detailed&width=600&height=400&seq=17&orientation=landscape"
+                alt="Naruto Merchandise"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div class="absolute top-3 left-3">
+                <span
+                  class="bg-blue-600 text-white text-xs px-2 py-1 rounded-full"
+                  >Guide</span
+                >
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center text-gray-500 text-sm mb-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-calendar-line"></i>
+                </div>
+                <span class="ml-1">April 12, 2025</span>
+                <span class="mx-2">•</span>
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-time-line"></i>
+                </div>
+                <span class="ml-1">8 min read</span>
+              </div>
+              <h3
+                class="text-xl font-bold text-[#0f1a2e] mb-2 group-hover:text-primary transition"
+              >
+                Top 10 Naruto Gifts for Every Fan in 2025
+              </h3>
+              <p class="text-gray-600 mb-4 line-clamp-3">
+                Discover the most sought-after Naruto merchandise that every true
+                fan needs in their collection, from limited edition figures to
+                practical everyday items.
+              </p>
+              <a href="#" class="text-primary font-medium flex items-center">
+                Read More
+                <div class="w-5 h-5 ml-1 flex items-center justify-center">
+                  <i class="ri-arrow-right-line"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="bg-[#f8f9ff] rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=person%20in%20detailed%20anime%20cosplay%20costume%20of%20a%20female%20character%20with%20colorful%20wig%20and%20elaborate%20outfit%2C%20posing%20dramatically%2C%20photography%20with%20studio%20lighting%2C%20highly%20detailed&width=600&height=400&seq=18&orientation=landscape"
+                alt="Cosplay Tutorial"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div class="absolute top-3 left-3">
+                <span
+                  class="bg-purple-600 text-white text-xs px-2 py-1 rounded-full"
+                  >Tutorial</span
+                >
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center text-gray-500 text-sm mb-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-calendar-line"></i>
+                </div>
+                <span class="ml-1">April 8, 2025</span>
+                <span class="mx-2">•</span>
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-time-line"></i>
+                </div>
+                <span class="ml-1">15 min read</span>
+              </div>
+              <h3
+                class="text-xl font-bold text-[#0f1a2e] mb-2 group-hover:text-primary transition"
+              >
+                Beginner's Guide to Cosplay: Start Your Journey
+              </h3>
+              <p class="text-gray-600 mb-4 line-clamp-3">
+                Learn how to create your first anime cosplay with our step-by-step
+                guide. We cover everything from choosing the right character to
+                finding affordable materials and putting it all together.
+              </p>
+              <a href="#" class="text-primary font-medium flex items-center">
+                Read More
+                <div class="w-5 h-5 ml-1 flex items-center justify-center">
+                  <i class="ri-arrow-right-line"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="bg-[#f8f9ff] rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=upcoming%20anime%20merchandise%20announcement%20with%20new%20product%20silhouettes%2C%20promotional%20marketing%20image%20with%20dramatic%20lighting%20and%20text%20placeholders%2C%20digital%20marketing%20material%2C%20highly%20detailed&width=600&height=400&seq=19&orientation=landscape"
+                alt="Upcoming Releases"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+              />
+              <div class="absolute top-3 left-3">
+                <span
+                  class="bg-green-600 text-white text-xs px-2 py-1 rounded-full"
+                  >News</span
+                >
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center text-gray-500 text-sm mb-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-calendar-line"></i>
+                </div>
+                <span class="ml-1">April 15, 2025</span>
+                <span class="mx-2">•</span>
+                <div class="w-4 h-4 flex items-center justify-center">
+                  <i class="ri-time-line"></i>
+                </div>
+                <span class="ml-1">5 min read</span>
+              </div>
+              <h3
+                class="text-xl font-bold text-[#0f1a2e] mb-2 group-hover:text-primary transition"
+              >
+                Upcoming Anime Merchandise Releases for Summer 2025
+              </h3>
+              <p class="text-gray-600 mb-4 line-clamp-3">
+                Get a sneak peek at the hottest anime merchandise dropping this
+                summer. From exclusive figurines to limited edition apparel, be
+                the first to know what's coming.
+              </p>
+              <a href="#" class="text-primary font-medium flex items-center">
+                Read More
+                <div class="w-5 h-5 ml-1 flex items-center justify-center">
+                  <i class="ri-arrow-right-line"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-neon-gradient">
+      <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-white mb-4 font-['Orbitron'] text-glow"
+          >
+            Join Our Otaku Community
+          </h2>
+          <p class="text-white/80 mb-8 text-lg">
+            Subscribe to our newsletter and be the first to know about exclusive
+            deals, new arrivals, and limited-time offers. Plus, get a 10% discount
+            on your first order!
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+            <input
+              type="email"
+              placeholder="Your email address"
+              class="flex-grow px-4 py-3 rounded-button text-gray-800 border-none focus:outline-none focus:ring-2 focus:ring-white"
+            />
+            <button
+              class="bg-white hover:bg-white/90 text-primary px-6 py-3 rounded-button text-lg font-bold transition whitespace-nowrap"
+            >
+              Subscribe
+            </button>
+          </div>
+
+          <p class="text-white/60 mt-4 text-sm">
+            By subscribing, you agree to our Privacy Policy and consent to receive
+            updates from our company.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f1a2e] text-white pt-16 pb-8">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+          <div class="lg:col-span-2">
+            <a
+              href="#"
+              class="font-['Pacifico'] text-3xl text-primary text-glow inline-block mb-4"
+              >logo</a
+            >
+            <p class="text-gray-400 mb-6 max-w-md">
+              Your one-stop destination for all things anime. We curate the best
+              merchandise from across the web, bringing you exclusive deals and
+              limited-edition items.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary transition"
+              >
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary transition"
+              >
+                <i class="ri-twitter-x-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary transition"
+              >
+                <i class="ri-instagram-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary transition"
+              >
+                <i class="ri-discord-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold mb-4 font-['Orbitron']">Quick Links</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Shop All</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Featured Deals</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Anime Wiki</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Blog</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold mb-4 font-['Orbitron']">Categories</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Figures & Statues</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Apparel & Clothing</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Home Decor</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Manga & Books</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Accessories</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold mb-4 font-['Orbitron']">
+              Customer Service
+            </h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Contact Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >FAQs</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Shipping Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Return Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary transition"
+                  >Privacy Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-gray-800">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-500 text-sm mb-4 md:mb-0">
+              © 2025 OtakuTreasures. All rights reserved.
+            </p>
+            <div class="flex items-center space-x-4">
+              <div class="w-8 h-5 flex items-center justify-center text-white">
+                <i class="ri-visa-fill text-xl"></i>
+              </div>
+              <div class="w-8 h-5 flex items-center justify-center text-white">
+                <i class="ri-mastercard-fill text-xl"></i>
+              </div>
+              <div class="w-8 h-5 flex items-center justify-center text-white">
+                <i class="ri-paypal-fill text-xl"></i>
+              </div>
+              <div class="w-8 h-5 flex items-center justify-center text-white">
+                <i class="ri-apple-fill text-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button
+      id="back-to-top"
+      class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50"
+    >
+      <i class="ri-arrow-up-line text-xl"></i>
+    </button>
+  </body>
+</html>
